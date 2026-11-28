@@ -35,6 +35,48 @@ a {
   margin-inline: auto;
 }
 
+.page {
+  padding: 0;
+}
+
+.page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  width: 100%;
+  min-height: 0;
+  background: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 2.5rem 1.25rem 3rem;
+  background: #fff;
+}
+
+@media (width >= 900px) {
+  .page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 100svh;
+    background: linear-gradient(90deg, var(--iu-red) 0 50%, #fff 50% 100%);
+  }
+
+  .content {
+    min-height: 100svh;
+    max-width: 680px;
+    margin: 0;
+    justify-content: center;
+    padding: 2.5rem 2rem 3rem;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

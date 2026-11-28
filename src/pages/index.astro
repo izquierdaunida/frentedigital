@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroVisual from '../components/HeroVisual.astro';
 import { ACTION_NETWORK, SITE } from '../config';
 
 const title = 'Frente Digital · Izquierda Unida';
@@ -9,19 +10,8 @@ const description = SITE.description;
 <Base title={title} description={description}>
   <div class="page">
     <h1 class="sr-only">Frente Digital de Izquierda Unida</h1>
-    <div class="page__grid intro">
-      <figure class="intro__media">
-        <img
-          class="intro__image"
-          src="/images/fdiu-web.webp"
-          alt="Cartel del Frente Digital de Izquierda Unida con un puño levantado y el texto «Frente Digital. Únete al»."
-          width="895"
-          height="1342"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </figure>
+    <div class="page__grid">
+      <HeroVisual />
 
       <div class="content">
         <div class="intro__body">
@@ -150,6 +140,8 @@ const description = SITE.description;
 </Base>
 
 <script>
+  import { navigate } from 'astro:transitions/client';
+
   const form = document.getElementById('frente-digital-form');
   const status = document.getElementById('form-status');
 
@@ -232,7 +224,11 @@ const description = SITE.description;
           throw new Error(`Action Network respondió ${response.status}`);
         }
 
-        window.location.assign(successUrl);
+        try {
+          await navigate(successUrl);
+        } catch {
+          window.location.assign(successUrl);
+        }
       } catch (error) {
         console.error('No se pudo enviar el formulario a Action Network', error);
         showError(
@@ -250,53 +246,6 @@ const description = SITE.description;
 </script>
 
 <style>
-  .page {
-    padding: 0;
-  }
-
-  .page__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
-    background: none;
-  }
-
-  .intro__media {
-    position: static;
-    align-self: start;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 0.5rem;
-    background: var(--iu-red);
-  }
-
-  .intro__image {
-    width: 100%;
-    max-width: 100%;
-    max-height: none;
-    height: auto;
-    border: 0;
-    box-shadow: none;
-  }
-
-  .content {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    width: 100%;
-    max-width: none;
-    min-height: 0;
-    margin: 0;
-    padding: 2.5rem 1.25rem 3rem;
-    background: #fff;
-  }
-
   .intro__body {
     margin-top: 0;
     font-size: 1.2rem;
@@ -465,50 +414,7 @@ const description = SITE.description;
     }
   }
 
-  @media (600px < width < 900px) {
-    .intro__media {
-      min-height: 70svh;
-      padding: 2rem;
-    }
-
-    .intro__image {
-      width: auto;
-      max-height: 60svh;
-    }
-  }
-
   @media (width >= 900px) {
-    .page__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      min-height: 100svh;
-      background: linear-gradient(90deg, var(--iu-red) 0 50%, #fff 50% 100%);
-    }
-
-    .intro__media {
-      position: sticky;
-      top: 0;
-      align-self: start;
-      place-items: center;
-      height: 100svh;
-      padding: 2rem;
-      background: var(--iu-red);
-    }
-
-    .intro__image {
-      width: auto;
-      max-width: min(100%, 700px);
-      max-height: 88svh;
-    }
-
-    .content {
-      min-height: 100svh;
-      max-width: 680px;
-      margin: 0;
-      justify-content: center;
-      padding: 2.5rem 2rem 3rem;
-      overflow: visible;
-    }
-
     .intro__body,
     .content__form-block,
     .content__site-link {
