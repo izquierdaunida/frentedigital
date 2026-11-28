@@ -1,8 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { ACTION_NETWORK, SITE } from '../config';
-import fdiu from '../assets/fdiu-web.webp';
 
 const title = 'Frente Digital · Izquierda Unida';
 const description = SITE.description;
@@ -13,21 +11,17 @@ const description = SITE.description;
     <h1 class="sr-only">Frente Digital de Izquierda Unida</h1>
     <div class="page__grid intro">
       <figure class="intro__media">
-          <Picture
-            src={fdiu}
-            alt="Cartel del Frente Digital de Izquierda Unida con un puño levantado y el texto «Frente Digital. Únete al»."
-            formats={['webp']}
-            fallbackFormat="png"
-            widths={[450, 720, 895]}
-            sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 900px) calc(100vw - 3rem), 540px"
-            quality={90}
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="intro__image"
-            pictureAttributes={{ class: 'intro__picture' }}
-          />
-        </figure>
+        <img
+          class="intro__image"
+          src="/images/fdiu-web.webp"
+          alt="Cartel del Frente Digital de Izquierda Unida con un puño levantado y el texto «Frente Digital. Únete al»."
+          width="895"
+          height="1342"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
 
       <div class="content">
         <div class="intro__body">
@@ -280,13 +274,6 @@ const description = SITE.description;
     margin: 0;
     padding: 0.5rem;
     background: var(--iu-red);
-  }
-
-  .intro__picture {
-    display: block;
-    margin: 0;
-    max-width: 100%;
-    max-height: 100%;
   }
 
   .intro__image {
