@@ -9,12 +9,12 @@ Construida con [Astro](https://astro.build) y publicada en GitHub Pages.
 
 ## Qué incluye
 
-- Página principal con el texto de presentación y el cartel del Frente Digital (1080 × 1440, optimizado en WebP responsive).
+- Página principal con el texto de presentación y el cartel del Frente Digital (895 × 1342, original sin procesar).
 - Diseño a sangre: panel izquierdo rojo a 100svh con el cartel centrado, sin cabecera.
 - Sin footer; el enlace a izquierdaunida.org queda al final de la columna del formulario.
 - Formulario con nombre, correo electrónico, código postal y consentimiento de privacidad.
 - Envío directo a Action Network mediante su API v2, sin exponer ninguna API key.
-- Página `/gracias` con llamadas a la Comunidad de WhatsApp y al canal de Telegram.
+- Página `/gracias` con vista previa del mensaje y botón para compartir por WhatsApp. Comparte el layout de dos columnas con la home y se carga con ClientRouter al enviar el formulario, sin recargar y actualizando la URL.
 - Página `/privacidad` con el aviso legal y la política de privacidad, basada en el texto oficial de IU.
 - Favicon oficial de izquierdaunida.org.
 - Diseño responsive basado en la página original de Action Network.
@@ -33,12 +33,13 @@ npm run preview  # sirve dist/
 ```text
 src/config.ts                 IDs y URLs de Action Network / redes
 src/layouts/Base.astro        Estructura y SEO comunes
+src/components/HeroVisual.astro  Panel rojo persistente con el cartel
 src/pages/index.astro         Landing y formulario
 src/pages/gracias.astro       Página de agradecimiento
 src/pages/privacidad.astro    Aviso legal y privacidad
 src/pages/404.astro           Página de error 404
 src/styles/reset.css          Reset base
-src/styles/style.css          Estilos generales
+src/styles/style.css          Estilos generales y layout compartido
 src/pages/*.astro             Estilos específicos dentro de cada página
 public/images/fdiu-web.webp   Cartel del Frente Digital (original, sin procesar)
 public/favicon/site.webmanifest       Manifiesto de la web
@@ -52,6 +53,12 @@ public/llms.txt               Resumen para motores generativos
 public/CNAME                  Dominio personalizado de GitHub Pages
 .github/workflows/deploy.yml  Despliegue automático a GitHub Pages
 ```
+
+## Navegación cliente
+
+La home y `/gracias` comparten el mismo layout de dos columnas. `HeroVisual.astro` contiene el panel rojo con el cartel y usa `transition:persist="hero-visual"`, por lo que el panel no se vuelve a cargar al cambiar de página.
+
+`Base.astro` incluye `<ClientRouter />`. Cuando el formulario termina correctamente, `index.astro` llama a `navigate('/gracias')` y el router sustituye el contenido de la columna derecha, actualiza la URL y conserva el panel izquierdo. Si la navegación cliente falla, se usa una recarga normal como respaldo.
 
 ## Skills para agentes de IA
 
