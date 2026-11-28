@@ -5,6 +5,8 @@ import { SITE } from '../config';
 const title = '¡Gracias por unirte! · Frente Digital';
 const description =
   'Comparte el Frente Digital de Izquierda Unida por WhatsApp y anima a más personas a unirse.';
+
+const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.whatsappShareText)}`;
 ---
 
 <Base title={title} description={description} noindex>
@@ -33,19 +35,19 @@ const description =
             <strong>red autónoma y soberana</strong> para conectarnos sin depender de sus algoritmos.
           </p>
           <p class="wa-preview__paragraph">
-            <strong>
-              Apúntate tu también:{' '}
-              <a class="wa-preview__link" href="https://frentedigital.iunida.org">
-                https://frentedigital.iunida.org
-              </a>
-            </strong>
+            <strong>Apúntate tú también:</strong>{' '}
+            <a class="wa-preview__link" href="https://frentedigital.iunida.org">
+              https://frentedigital.iunida.org
+            </a>
           </p>
         </div>
       </div>
 
       <a
+        id="wa-share"
         class="wa-share thanks__share"
-        href={SITE.whatsappShare}
+        href={whatsappShareFallback}
+        data-text={SITE.whatsappShareText}
         target="_blank"
         rel="noopener"
       >
@@ -64,6 +66,28 @@ const description =
     </div>
   </section>
 </Base>
+
+<script>
+  const share = document.getElementById('wa-share');
+
+  if (share instanceof HTMLAnchorElement && share.dataset.text) {
+    const ua = navigator.userAgent;
+    const ios =
+      /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const mobile = ios || /Android|Mobi/i.test(ua);
+    const withoutHttps = (text: string) => text.replace(/https:\/\/(\S+?)\/?(?=\s|$)/g, '$1');
+    const text = encodeURIComponent(ios ? withoutHttps(share.dataset.text) : share.dataset.text);
+
+    if (ios) {
+      share.href = `whatsapp://send?text=${text}`;
+      share.removeAttribute('target');
+    } else if (mobile) {
+      share.href = `https://wa.me/?text=${text}`;
+    } else {
+      share.href = `https://api.whatsapp.com/send?text=${text}`;
+    }
+  }
+</script>
 
 <style>
   .thanks__preview-wrap {
@@ -157,6 +181,13 @@ const description =
     font-size: 0.85rem;
     line-height: 1.4;
     opacity: 0.9;
+  }
+
+  @media (width > 600px) {
+    .wa-share::after {
+      content: '';
+      flex: 0 0 2.9rem;
+    }
   }
 
   @media (width <= 600px) {
