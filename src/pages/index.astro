@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { ACTION_NETWORK, SITE } from '../config';
-import fdiu from '../assets/fdiu.jpg';
+import fdiu from '../assets/fdiu-web.webp';
 
 const title = 'Frente Digital · Izquierda Unida';
 const description = SITE.description;
@@ -15,10 +15,10 @@ const description = SITE.description;
       <figure class="intro__media">
           <Picture
             src={fdiu}
-            alt="Cartel del Frente Digital de Izquierda Unida: un puño levantado sobre fondo rojo con el lema «Contra el fascismo» y el texto «Frente Digital»."
+            alt="Cartel del Frente Digital de Izquierda Unida con un puño levantado y el texto «Frente Digital. Únete al»."
             formats={['webp']}
-            fallbackFormat="jpg"
-            widths={[540, 720, 1080]}
+            fallbackFormat="png"
+            widths={[450, 720, 895]}
             sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 900px) calc(100vw - 3rem), 540px"
             quality={90}
             loading="eager"
@@ -462,6 +462,22 @@ const description = SITE.description;
     text-decoration-thickness: 1px;
   }
 
+  @media (width < 900px) {
+    .content__form-block {
+      order: 1;
+      margin-top: 0;
+    }
+
+    .intro__body {
+      order: 2;
+      margin-top: 1.5rem;
+    }
+
+    .content__site-link {
+      order: 3;
+    }
+  }
+
   @media (600px < width < 900px) {
     .intro__media {
       min-height: 70svh;
@@ -476,17 +492,19 @@ const description = SITE.description;
 
   @media (width >= 900px) {
     .page__grid {
-      position: fixed;
-      inset: 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: minmax(0, 1fr);
+      min-height: 100svh;
       background: linear-gradient(90deg, var(--iu-red) 0 50%, #fff 50% 100%);
     }
 
     .intro__media {
+      position: sticky;
+      top: 0;
+      align-self: start;
       place-items: center end;
       height: 100svh;
       padding: 2rem;
+      background: var(--iu-red);
     }
 
     .intro__image {
@@ -496,13 +514,12 @@ const description = SITE.description;
     }
 
     .content {
-      block-size: 100%;
-      min-block-size: 0;
-      overflow-y: auto;
-      overscroll-behavior-y: contain;
-      scrollbar-gutter: stable;
-      justify-content: safe center;
+      min-height: 100svh;
+      max-width: 680px;
+      margin: 0;
+      justify-content: center;
       padding: 2.5rem 2rem 3rem;
+      overflow: visible;
     }
 
     .intro__body,
@@ -512,7 +529,7 @@ const description = SITE.description;
     }
 
     .content__site-link {
-      text-align: center;
+      text-align: right;
     }
   }
 </style>

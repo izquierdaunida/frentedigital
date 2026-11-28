@@ -40,7 +40,7 @@ src/pages/404.astro           Página de error 404
 src/styles/reset.css          Reset base
 src/styles/style.css          Estilos generales
 src/pages/*.astro             Estilos específicos dentro de cada página
-src/assets/fdiu.jpg           Cartel del Frente Digital (original)
+src/assets/fdiu-web.webp      Cartel del Frente Digital (original)
 public/favicon/site.webmanifest       Manifiesto de la web
 public/favicon/favicon-32x32.png      Favicon oficial de IU
 public/favicon/favicon-192x192.png    Favicon oficial de IU
