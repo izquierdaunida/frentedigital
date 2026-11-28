@@ -9,7 +9,7 @@ Construida con [Astro](https://astro.build) y publicada en GitHub Pages.
 
 ## Qué incluye
 
-- Página principal con el texto de presentación y el cartel del Frente Digital (895 × 1342, original sin procesar).
+- Página principal con el texto de presentación y el cartel del Frente Digital (400 × 622 para móvil y 800 × 1243 para escritorio, originales sin procesar).
 - Diseño a sangre: panel izquierdo rojo a 100svh con el cartel centrado, sin cabecera.
 - Sin footer; el enlace a izquierdaunida.org queda al final de la columna del formulario.
 - Formulario con nombre, correo electrónico, código postal y consentimiento de privacidad.
@@ -41,7 +41,8 @@ src/pages/404.astro           Página de error 404
 src/styles/reset.css          Reset base
 src/styles/style.css          Estilos generales y layout compartido
 src/pages/*.astro             Estilos específicos dentro de cada página
-public/images/fdiu-web.webp   Cartel del Frente Digital (original, sin procesar)
+public/images/fdiu-web-400.webp   Cartel para móvil (400 × 622, original)
+public/images/fdiu-web-800.webp   Cartel para escritorio (800 × 1243, original)
 public/favicon/site.webmanifest       Manifiesto de la web
 public/favicon/favicon-32x32.png      Favicon oficial de IU
 public/favicon/favicon-192x192.png    Favicon oficial de IU

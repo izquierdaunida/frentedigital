@@ -4,19 +4,32 @@ const alt =
 ---
 
 <figure class="intro__media" transition:persist="hero-visual">
-  <img
-    class="intro__image"
-    src="/images/fdiu-web.webp"
-    alt={alt}
-    width="895"
-    height="1342"
-    loading="eager"
-    fetchpriority="high"
-    decoding="async"
-  />
+  <picture class="intro__picture">
+    <source
+      media="(max-width: 600px)"
+      type="image/webp"
+      srcset="/images/fdiu-web-400.webp"
+      width="400"
+      height="622"
+    />
+    <img
+      class="intro__image"
+      src="/images/fdiu-web-800.webp"
+      alt={alt}
+      width="800"
+      height="1243"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
 </figure>
 
 <style>
+  .intro__picture {
+    display: contents;
+  }
+
   .intro__media {
     position: static;
     align-self: start;
