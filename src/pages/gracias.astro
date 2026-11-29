@@ -24,7 +24,6 @@ const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.wha
           </p>
 
           <div class="thanks__preview-wrap">
-            <p class="wa-preview__label">Vista previa del mensaje</p>
             <div class="wa-preview">
               <p class="wa-preview__paragraph">
                 <strong>🔻 Ya me he apuntado en el Frente Digital de Izquierda Unida</strong>
@@ -46,6 +45,9 @@ const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.wha
                   https://frentedigital.iunida.org
                 </a>
               </p>
+              <div class="wa-preview__status" role="img" aria-label="Mensaje enviado">
+                <span aria-hidden="true">✓✓</span>
+              </div>
             </div>
           </div>
 
@@ -120,15 +122,6 @@ const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.wha
     text-align: left;
   }
 
-  .wa-preview__label {
-    margin: 0 0 0.5rem;
-    color: var(--muted);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
   .wa-preview {
     padding: 1rem 1.2rem;
     border-radius: 14px 14px 14px 4px;
@@ -144,8 +137,17 @@ const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.wha
     text-wrap: pretty;
   }
 
-  .wa-preview__paragraph:last-child {
+  .wa-preview__paragraph:last-of-type {
     margin-bottom: 0;
+  }
+
+  .wa-preview__status {
+    margin: 0.3rem 0 0;
+    color: #53bdeb;
+    font-size: 1rem;
+    line-height: 1;
+    text-align: right;
+    letter-spacing: -0.12em;
   }
 
   .wa-preview__link {
