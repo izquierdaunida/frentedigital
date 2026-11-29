@@ -39,14 +39,16 @@ const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.wha
                 una <strong>red autónoma y soberana</strong> para conectarnos sin depender de sus
                 algoritmos.
               </p>
-              <p class="wa-preview__paragraph">
-                <strong>Apúntate tú también:</strong>{' '}
-                <a class="wa-preview__link" href="https://frentedigital.iunida.org">
-                  https://frentedigital.iunida.org
-                </a>
-              </p>
-              <div class="wa-preview__status" role="img" aria-label="Mensaje enviado">
-                <span aria-hidden="true">✓✓</span>
+              <div class="wa-preview__last">
+                <p class="wa-preview__paragraph wa-preview__last-text">
+                  <strong>Apúntate tú también:</strong>{' '}
+                  <a class="wa-preview__link" href="https://frentedigital.iunida.org">
+                    https://frentedigital.iunida.org
+                  </a>
+                </p>
+                <span class="wa-preview__status" role="img" aria-label="Mensaje enviado">
+                  ✓✓
+                </span>
               </div>
             </div>
           </div>
@@ -141,13 +143,24 @@ const whatsappShareFallback = `https://wa.me/?text=${encodeURIComponent(SITE.wha
     margin-bottom: 0;
   }
 
+  .wa-preview__last {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .wa-preview__last-text {
+    margin-bottom: 0;
+  }
+
   .wa-preview__status {
-    margin: 0.3rem 0 0;
+    flex: 0 0 auto;
+    margin: 0 0 0.1rem;
     color: #34b7f1;
     font-size: 1.15rem;
     font-weight: 600;
     line-height: 1;
-    text-align: right;
     letter-spacing: -0.1em;
   }
 
