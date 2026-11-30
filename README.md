@@ -48,7 +48,7 @@ public/favicon/favicon-32x32.png      Favicon oficial de IU
 public/favicon/favicon-192x192.png    Favicon oficial de IU
 public/favicon/apple-touch-icon.png   Icono para iOS
 public/og/frente-digital.png  Imagen de marca para JSON-LD (1200 × 630)
-public/og/frente-digital-poster.jpg  Cartel para OG/Telegram (1080 × 1440, temporal)
+public/og/frente-digital-preview.jpg  Previsualización OG/Telegram (1200 × 630)
 public/robots.txt             Reglas de rastreo y sitemap
 public/llms.txt               Resumen para motores generativos
 public/CNAME                  Dominio personalizado de GitHub Pages
@@ -85,7 +85,7 @@ Combina la skill específica con `astro-best-practices` cuando corresponda. La e
 - Señales geográficas (`geo.region`, `geo.placename`, `geo.position`) y dirección de Madrid en el JSON-LD.
 - `public/llms.txt` con un resumen factual, enlaces oficiales y contacto para motores generativos.
 - Open Graph completo (`og:title`, `og:description`, `og:image`, `og:image:type`, dimensiones y alt) y Twitter Card.
-- Imagen de previsualización social: cartel real `og/frente-digital-poster.jpg` de 1080 × 1440, usado temporalmente hasta tener la imagen definitiva.
+- Imagen de previsualización social: `og/frente-digital-preview.jpg` de 1200 × 630, con la home completa como vista previa.
 - La imagen de marca `og/frente-digital.png` (1200 × 630) se mantiene para el `logo` del JSON-LD.
 - `site.webmanifest`, iconos y `theme-color`.
 
