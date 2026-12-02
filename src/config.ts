@@ -32,7 +32,7 @@ export const SITE = {
     '🔻 *Ya me he apuntado en el Frente Digital de Izquierda Unida*',
     'En *momentos difíciles*, toca juntarnos frente a la amenaza reaccionaria. Nos va a encontrar más fuertes que nunca, *hombro con hombro*, defendiendo los derechos que hemos conquistado.',
     'Las redes sociales no son neutrales. Están en manos de oligarcas vinculados a la extrema derecha que silencian y manipulan nuestros contenidos. El Frente Digital es una *red autónoma y soberana* para conectarnos sin depender de sus algoritmos.',
-    '*Apúntate tú también:* https://frentedigital.iunida.org',
+    '*Ya somos 5.000. Apúntate tú también*: https://frentedigital.iunida.org',
   ].join('\n\n'),
   telegram: 'https://t.me/iunida',
   privacy: '/privacidad',
